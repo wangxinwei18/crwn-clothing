@@ -21,7 +21,7 @@ root.render(
           v7_relativeSplatPath: true,
         }}
       >
-        <Elements stripe={stripePromise}>
+        <Elements stripe={stripePromise} options={{ locale: 'en' }}>
           <App />
         </Elements>
       </BrowserRouter>
