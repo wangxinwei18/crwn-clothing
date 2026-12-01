@@ -1,0 +1,11 @@
+[build]
+  functions = "netlify/functions"
+  command = "npm run build"
+  publish = "build"
+
+ [dev]
+  framework = "#custom"
+  command = "npm start"
+  targetPort = 3000
+  port = 8888
+  autoLaunch = false 
