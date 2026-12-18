@@ -3,7 +3,9 @@ import { createSelector } from 'reselect';
 import { CategoryState } from './category.reducer';
 
 import { CategoryMap } from './category.types';
-const selectCategoryReducer = (state): CategoryState => state.categories;
+const selectCategoryReducer = (state: {
+  categories: CategoryState;
+}): CategoryState => state.categories;
 
 export const selectCategories = createSelector(
   [selectCategoryReducer],
