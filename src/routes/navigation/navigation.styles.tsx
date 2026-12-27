@@ -31,3 +31,9 @@ export const NavLink = styled(Link)`
   font-size: 1.2rem;
   cursor: pointer;
 `;
+
+export const NavLinkSpan = styled.span`
+  padding: 10px 15px;
+  font-size: 1.2rem;
+  cursor: pointer;
+`;

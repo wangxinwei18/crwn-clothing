@@ -17,13 +17,14 @@ import {
   NavigationContainer,
   NavLinks,
   NavLink,
+  NavLinkSpan,
   LogoContainer,
 } from './navigation.styles';
 const Navigation = () => {
   const dispatch = useDispatch();
   const currentUser = useSelector(selectCurrentUser);
   const isCartOpen = useSelector(selectIsCartOpen);
-  const navigationRef = useRef(null);
+  const navigationRef = useRef<HTMLDivElement>(null);
   const location = useLocation();
 
   const signOutUser = () => dispatch(signOutStart());
@@ -37,10 +38,11 @@ const Navigation = () => {
   }, [closeCartDropdown, location.pathname]);
 
   useEffect(() => {
-    const handleOutsideClick = (event) => {
+    const handleOutsideClick = (event: MouseEvent) => {
       if (
         isCartOpen &&
         navigationRef.current &&
+        event.target instanceof Node &&
         !navigationRef.current.contains(event.target)
       ) {
         dispatch(setIsCartOpen(false));
@@ -65,15 +67,14 @@ const Navigation = () => {
             SHOP
           </NavLink>
           {currentUser ? (
-            <NavLink
-              as="span"
+            <NavLinkSpan
               onClick={() => {
                 closeCartDropdown();
                 signOutUser();
               }}
             >
               SIGN OUT
-            </NavLink>
+            </NavLinkSpan>
           ) : (
             <NavLink
               className="nav-link"

@@ -12,18 +12,24 @@ import {
   selectCategoriesIsLoading,
 } from '../../store/categories/category.selector';
 
-import './category.styles.scss';
+import { CategoryContainer, Title } from './category.styles';
+
+type CategoryRouteParams = {
+  category: string;
+};
 
 const Category = () => {
-  const { category } = useParams();
+  const { category } = useParams<
+    keyof CategoryRouteParams
+  >() as CategoryRouteParams;
   const categoriesMap = useSelector(selectCategoriesMap);
   const isLoading = useSelector(selectCategoriesIsLoading);
   const products = categoriesMap[category];
 
   return (
     <Fragment>
-      <h2 className="category-title">{category.toUpperCase()}</h2>
-      <div className="category-container">
+      <Title>{category.toUpperCase()}</Title>
+      <CategoryContainer>
         {isLoading ? (
           <Spinner />
         ) : (
@@ -32,7 +38,7 @@ const Category = () => {
             <ProductCard key={product.id} product={product} />
           ))
         )}
-      </div>
+      </CategoryContainer>
     </Fragment>
   );
 };
